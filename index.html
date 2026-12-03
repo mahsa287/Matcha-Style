@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATCHA STYLE | AI Fashion Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+
+  <header class="topbar">
+    <div class="profile">
+      <div class="avatar">M</div>
+      <div><small>طراح استایل خودت</small><strong>Mahsa ♡</strong></div>
+    </div>
+
+    <div class="steps">
+      <div class="step active"><b>1</b><span>نوع لباس</span></div><i></i>
+      <div class="step"><b>2</b><span>مدل لباس</span></div><i></i>
+      <div class="step"><b>3</b><span>رنگ</span></div><i></i>
+      <div class="step"><b>4</b><span>جزئیات</span></div>
+    </div>
+
+    <div class="brand">
+      <div class="leaf">🍃</div>
+      <div><h1>MATCHA STYLE</h1><p>DESIGN YOUR OWN LOOK</p></div>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="left-panel">
+      <section class="card">
+        <h2>مدل لباس را انتخاب کن</h2>
+        <div class="segmented">
+          <button>پایین‌تنه</button><button>بالاتنه</button><button class="active">مدل کلی</button>
+        </div>
+        <div class="fashion-grid">
+          <button class="fashion active" data-model="لباس بلند" data-img="assets/main-model.png"><img src="assets/dress-long.png"><span>لباس بلند</span></button>
+          <button class="fashion" data-model="مجلسی" data-img="assets/look-2.png"><img src="assets/dress-party.png"><span>مجلسی</span></button>
+          <button class="fashion" data-model="مینیمال" data-img="assets/look-3.png"><img src="assets/dress-minimal.png"><span>مینیمال</span></button>
+          <button class="fashion" data-model="مدرن" data-img="assets/look-4.png"><img src="assets/dress-modern.png"><span>مدرن</span></button>
+          <button class="fashion" data-model="کلاسیک" data-img="assets/look-2.png"><img src="assets/dress-classic.png"><span>کلاسیک</span></button>
+          <button class="fashion" data-model="خاص" data-img="assets/main-model.png"><img src="assets/dress-special.png"><span>خاص</span></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>پالت رنگ</h2>
+        <div class="palette">
+          <button class="color c1 active" data-name="سبز ماچا" data-filter="none"></button>
+          <button class="color c2" data-name="Midnight Navy" data-filter="hue-rotate(155deg) saturate(.8) brightness(.8)"></button>
+          <button class="color c3" data-name="کرم" data-filter="sepia(.18) saturate(.7) brightness(1.12)"></button>
+          <button class="color c4" data-name="زرشکی" data-filter="hue-rotate(290deg) saturate(1.25) brightness(.8)"></button>
+          <button class="color c5" data-name="مشکی" data-filter="grayscale(1) brightness(.58) contrast(1.15)"></button>
+          <button class="color c6" data-name="قهوه‌ای" data-filter="sepia(.7) saturate(1.2) brightness(.78)"></button>
+          <button class="color c7" data-name="قرمز" data-filter="hue-rotate(300deg) saturate(1.45)"></button>
+          <button class="color c8" data-name="نقره‌ای" data-filter="grayscale(.9) brightness(1.08)"></button>
+          <button class="color c9" data-name="رز" data-filter="hue-rotate(290deg) saturate(1.1) brightness(1.08)"></button>
+          <button class="color c10" data-name="طلایی" data-filter="sepia(.5) saturate(1.35) brightness(1.03)"></button>
+        </div>
+        <div class="custom-color"><span id="colorHex">#556B2F</span><input type="color" id="customColor" value="#556B2F"></div>
+      </section>
+
+      <section class="card details">
+        <h2>جزئیات و تزئینات</h2>
+        <div class="detail-grid">
+          <button class="detail active" data-detail="بدون تزئین">⊘<span>بدون تزئین</span></button>
+          <button class="detail" data-detail="کمربند">▰<span>کمربند</span></button>
+          <button class="detail" data-detail="پاپیون">🎀<span>پاپیون</span></button>
+          <button class="detail" data-detail="جواهر">✧<span>جواهر</span></button>
+        </div>
+      </section>
+
+      <button class="save" id="saveBtn">♡ ذخیره طراحی</button>
+      <button class="restart" id="restartBtn">↻ شروع دوباره</button>
+    </aside>
+
+    <section class="studio">
+      <div class="studio-bar"><span>✦ CHANGING YOUR LOOK</span><span>LIVE DESIGN <b></b></span></div>
+      <div class="stage">
+        <div class="arch arch1"></div><div class="arch arch2"></div>
+        <div class="scene scene-left"></div><div class="scene scene-right"></div>
+
+        <div class="look-strip">
+          <button class="thumb active"><img src="assets/look-1.png"></button>
+          <button class="thumb"><img src="assets/look-2.png"></button>
+          <button class="thumb"><img src="assets/look-3.png"></button>
+          <button class="thumb"><img src="assets/look-4.png"></button>
+        </div>
+
+        <div class="mirror">
+          <img id="mainModel" src="assets/main-model.png" alt="مانکن طراحی مد">
+          <div id="detailOverlay" class="detail-overlay"></div>
+        </div>
+
+        <div class="back-card">
+          <span>نمای پشت</span>
+          <img src="assets/back-view.png" alt="نمای پشت لباس">
+        </div>
+
+        <div class="zoom"><button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="resetZoom">↻</button></div>
+
+        <div class="platform"></div>
+        <div class="live-preview">LIVE PREVIEW <span>● ● ● ●</span></div>
+      </div>
+
+      <div class="current-look">
+        <small>YOUR CURRENT LOOK</small>
+        <h2 id="lookTitle">PARTY MATCHA LOOK</h2>
+        <p id="lookDescription">طراحی مجلسی با وایب لوکس Matcha</p>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <section class="card occasions">
+        <h2>نوع لباس را انتخاب کن</h2>
+        <button class="occasion active" data-name="مجلسی / مهمانی"><span class="ico">✧</span><div><strong>مجلسی / مهمانی</strong><small>خاص و چشمگیر</small></div><img src="assets/dress-long.png"><b>✓</b></button>
+        <button class="occasion" data-name="مناسب کار"><span class="ico">▣</span><div><strong>مناسب کار</strong><small>شیک و حرفه‌ای</small></div><span>👔</span></button>
+        <button class="occasion" data-name="اسپرت"><span class="ico">♧</span><div><strong>اسپرت</strong><small>آزاد و راحت</small></div><span>🧥</span></button>
+        <button class="occasion" data-name="راحتی خانه"><span class="ico">⌂</span><div><strong>راحتی خانه</strong><small>نرم و مینیمال</small></div><span>👖</span></button>
+        <button class="occasion" data-name="استایل خاص"><span class="ico">✦</span><div><strong>استایل خاص</strong><small>طراحی شخصی</small></div><span>👗</span></button>
+      </section>
+
+      <section class="summary card">
+        <h2>خلاصه طراحی شما</h2>
+        <div class="summary-row"><img src="assets/look-1.png"><div>
+          <p><span>نوع لباس:</span><strong id="sumOccasion">مجلسی / مهمانی</strong></p>
+          <p><span>مدل:</span><strong id="sumModel">لباس بلند</strong></p>
+          <p><span>رنگ:</span><strong id="sumColor">سبز ماچا</strong></p>
+          <p><span>جزئیات:</span><strong id="sumDetail">بدون تزئین</strong></p>
+        </div></div>
+        <button class="finish" id="finishBtn">✦ مشاهده طرح نهایی</button>
+      </section>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
